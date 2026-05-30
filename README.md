@@ -46,6 +46,19 @@ Charts are published as OCI artifacts in GHCR.
       --set litellm.model=claude-opus-4.6
    ```
 
+1) (Alternative) Use a governed OpenAI-compatible endpoint such as Tuning Engines:
+
+   ```bash
+   helm install openclaw oci://ghcr.io/feiskyer/openclaw-kubernetes/openclaw \
+      --create-namespace --namespace openclaw \
+      --set secrets.openclawGatewayToken=$gatewayToken \
+      --set secrets.telegramBotToken=$telegramBotToken \
+      --set litellm.secrets.provider=openai \
+      --set litellm.secrets.apiKey=<your-tuning-engines-inference-key> \
+      --set litellm.secrets.apiBase=https://api.tuningengines.com/v1 \
+      --set litellm.model=gpt-5.4-mini
+   ```
+
 1) Access the portal:
 
    ```bash
@@ -331,8 +344,10 @@ Set the model provider via `litellm.secrets`:
 | GitHub Copilot | `github_copilot` (default) | Not needed | Uses editor auth headers |
 | Anthropic | `anthropic` | Required | Direct Anthropic API |
 | OpenAI | `openai` | Required | Direct OpenAI API |
+| Tuning Engines | `openai` | Required | Governed OpenAI-compatible endpoint; set `litellm.secrets.apiBase=https://api.tuningengines.com/v1` and `litellm.model` to a tenant-enabled model |
 
 For providers with custom endpoints, set `litellm.secrets.apiBase` to the base URL.
+With Tuning Engines, OpenClaw still owns the gateway, browser automation, skills, and coding workflows, while Tuning Engines adds governed model access, tenant policy, traces, approvals, and usage visibility through the same LiteLLM route.
 
 </details>
 
